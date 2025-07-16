@@ -22,6 +22,15 @@ import java.io.IOException;
 @RestController
 @RequestMapping("/api/transcribe")
 public class TranscribeController {
+    private final OpenAiAudioTranscriptionModel transcriptionModel;
+    
+    public TranscribeController() {
 
+    }
+
+    @PostMapping("/audio")
+    public ResponseEntity<String> transcibeAudio(@RequestParam("file") MultipartFile file) throws IOException {
+
+    }
 
 }
