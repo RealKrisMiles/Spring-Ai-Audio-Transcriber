@@ -23,14 +23,15 @@ import java.io.IOException;
 @RequestMapping("/api/transcribe")
 public class TranscribeController {
     private final OpenAiAudioTranscriptionModel transcriptionModel;
-    
-    public TranscribeController() {
 
+    public TranscribeController() {
+        OpenAiAudioApi openAiAudioApi = new OpenAiAudioApi("${sspring.ai.openai.api-key}");
+        this.transcriptionModel = new OpenAiAudioTranscriptionModel(openAiAudioApi);
     }
 
     @PostMapping("/audio")
     public ResponseEntity<String> transcibeAudio(@RequestParam("file") MultipartFile file) throws IOException {
-
+        File tempFile = File.createTempFile("audio", ".wav");
     }
 
 }
