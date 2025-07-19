@@ -4,7 +4,7 @@ import axios from "axios";
 const AudioUploader=()=>{
     const[file,setFile] = useState(null);
     const[transcription,setTranscription] = useState("")
-    
+
     const getTranscribe =(e)=>{
         setFile(e.target.files[0])
     }

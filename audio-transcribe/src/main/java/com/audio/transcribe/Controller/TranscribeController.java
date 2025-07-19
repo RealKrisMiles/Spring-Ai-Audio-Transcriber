@@ -32,6 +32,29 @@ public class TranscribeController {
     @PostMapping("/audio")
     public ResponseEntity<String> transcibeAudio(@RequestParam("file") MultipartFile file) throws IOException {
         File tempFile = File.createTempFile("audio", ".wav");
+        try {
+            file.transferTo(tempFile);
+
+            OpenAiAudioTranscriptionOptions transcriptionOptions = OpenAiAudioTranscriptionOptions.builder()
+                    .responseFormat(OpenAiAudioApi.TranscriptResponseFormat.TEXT)
+                    .language("en")
+                    .temperature(0f)
+                    .build();
+
+            FileSystemResource audioFile = new FileSystemResource(tempFile);
+
+            AudioTranscriptionPrompt transcriptionRequest = new AudioTranscriptionPrompt(audioFile, transcriptionOptions);
+
+   
+            AudioTranscriptionResponse response = transcriptionModel.call(transcriptionRequest);
+
+            return new ResponseEntity<>(response.getResult().getOutput(), HttpStatus.CREATED);
+
+        } finally {
+
+            if (tempFile.exists() && !tempFile.delete()) {
+
+            }
     }
 
 }
