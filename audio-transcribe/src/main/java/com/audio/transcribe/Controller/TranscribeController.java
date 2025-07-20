@@ -45,7 +45,7 @@ public class TranscribeController {
 
             AudioTranscriptionPrompt transcriptionRequest = new AudioTranscriptionPrompt(audioFile, transcriptionOptions);
 
-   
+
             AudioTranscriptionResponse response = transcriptionModel.call(transcriptionRequest);
 
             return new ResponseEntity<>(response.getResult().getOutput(), HttpStatus.CREATED);

@@ -1,0 +1,72 @@
+.transcriber-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 32px;
+  background: #f5f8fa;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(60, 80, 120, 0.15);
+}
+
+.title {
+  text-align: center;
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  color: #2345a5;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.file-upload-area {
+  background: #fff;
+  border: 2px dotted #a1b5d8;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1em;
+  color: #4566bb;
+  cursor: pointer;
+}
+.upload-icon {
+  font-size: 2em;
+  margin-bottom: 12px;
+}
+.upload-button {
+  background: linear-gradient(90deg, #4566bb 0%, #2345a5 100%);
+  color: #fff;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 24px;
+  transition: background 0.3s;
+}
+.upload-button:hover {
+  background: linear-gradient(90deg, #2345a5 0%, #4566bb 100%);
+}
+.btn-icon {
+  margin-right: 10px;
+  font-size: 1.2em;
+}
+.transcription-result {
+  background: #eef3fa;
+  padding: 20px;
+  border-radius: 8px;
+}
+.result-title {
+  font-size: 1.2em;
+  color: #2345a5;
+  margin-bottom: 10px;
+}
+.result-text {
+  font-size: 1em;
+  color: #191a1a;
+  word-break: break-word;
+}

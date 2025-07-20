@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import './Custom.css'
 
 const AudioUploader=()=>{
     const[file,setFile] = useState(null);
@@ -19,22 +20,36 @@ const AudioUploader=()=>{
             })
             setTranscription(response.data)
         } catch (e) {
-            console.error("eroor",e)
+            console.error("error",e)
         }
     }
     return (
-        <div className="container">
-            <h1>Audio to Text Transcriber</h1>
-            <div className="file-input">
-                 <input type="file" accept="auido/*" onChange={getTranscribe} />
-            </div>
-            <button className="upload-button" onClick={AudioUpload}>Upload and Transcibe</button>
-            <div className="transciption-result">
-                <h2>Transcript Result</h2>
-                <p>{transcription}</p>
-            </div>
+    <div className="transcriber-container">
+      <h1 className="title">Audio to Text Transcriber</h1>
+      <div className="file-upload-area">
+        <label htmlFor="audio-file" className="upload-label">
+          <span className="upload-icon">🎙️</span>
+          <span>Choose or drag an audio file</span>
+        </label>
+        <input
+          id="audio-file"
+          type="file"
+          accept="audio/*"
+          className="file-input"
+          onChange={getTranscribe}
+          style={{ display: 'none' }}
+        />
+      </div>
+      <button className="upload-button" onClick={AudioUpload}>
+        <span className="btn-icon">⬆️</span>
+        <span>Upload & Transcribe</span>
+      </button>
+      <div className="transcription-result">
+        <h2 className="result-title">Transcript Result</h2>
+        <p className="result-text">{transcription}</p>
+      </div>
+    </div>
 
-        </div>
 
     );
 }
