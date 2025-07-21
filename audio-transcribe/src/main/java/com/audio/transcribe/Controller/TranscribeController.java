@@ -45,14 +45,15 @@ public class TranscribeController {
 
             AudioTranscriptionPrompt transcriptionRequest = new AudioTranscriptionPrompt(audioFile, transcriptionOptions);
 
-
+            // Call the transcription model's call() method (not ca)
             AudioTranscriptionResponse response = transcriptionModel.call(transcriptionRequest);
 
             return new ResponseEntity<>(response.getResult().getOutput(), HttpStatus.CREATED);
 
         } finally {
-
+            // Ensure temp file is deleted even if exception occurs
             if (tempFile.exists() && !tempFile.delete()) {
+                // Optional: log warning here if you have logger
 
             }
     }
